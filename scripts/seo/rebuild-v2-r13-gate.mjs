@@ -35,7 +35,8 @@ const calculated =
 assert(budget.releaseState === 'PRODUCTION_MIGRATION_CANDIDATE', 'Budget must be in PRODUCTION_MIGRATION_CANDIDATE state.');
 assert(calculated === budget.target.projectedIndexable, `Declared index budget ${budget.target.projectedIndexable} != calculated ${calculated}.`);
 assert(calculated >= budget.target.minIndexable && calculated <= budget.target.hardCeiling, `Calculated release surface ${calculated} is outside ${budget.target.minIndexable}-${budget.target.hardCeiling}.`);
-assert(calculated === 114, `R14.1 evidence-backed local recovery must keep exactly 114 indexable URLs, got ${calculated}.`);
+assert(budget.corePaths.includes('/guides/notebook-model-label/'), 'RC89 guide missing');
+assert(calculated - 1 === 114, `R14.1 evidence-backed local recovery must keep exactly 114 indexable URLs plus the guide, got ${calculated}.`);
 for (const slug of ['มหาสารคาม', 'ศรีสะเกษ']) {
   assert(r8.items.some((row) => row.slug === slug && row.action === 'KEEP_CURRENT_URL'), `R14.1 recovery location is not eligible for indexing: ${slug}`);
 }

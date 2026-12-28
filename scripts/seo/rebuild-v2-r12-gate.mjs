@@ -41,7 +41,8 @@ if (release) {
   if (!budget.corePaths.includes('/ประเมินราคา/')) fail('valuation owner missing from release sitemap allowlist');
   if (releasedBrands !== 9) fail(`release requires brand hub + 8 owners, got ${releasedBrands}`);
   if (budget.corePaths.includes('/รับซื้อโน๊ตบุ๊คมือสอง/')) fail('R14 redirect source must not be listed as a core owner');
-  if (projected !== 114) fail(`R14.1 evidence-backed local recovery must be 114 URLs, got ${projected}`);
+  if (!budget.corePaths.includes('/guides/notebook-model-label/')) fail('RC89 guide missing');
+  if (projected - 1 !== 114) fail(`R14.1 evidence-backed local recovery must be 114 URLs plus one guide, got ${projected}`);
 }
 
 for (const retired of ['/รับซื้อ-notebook/','/เช็คราคาโน๊ตบุ๊ค/','/เช็คราคาโน๊ตบุ๊คมือสอง/','/ตีราคาโน๊ตบุ๊ค/','/ขายโน๊ตบุ๊คด่วน/']) {
