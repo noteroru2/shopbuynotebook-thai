@@ -60,6 +60,34 @@ p{margin:.6em 0 1em}small{color:#536370}article p:first-of-type{padding-bottom:2
 <p>อ่านต่อ • <a href="/รับซื้อโน๊ตบุ๊ค/เปิดไม่ติด/">เกณฑ์ประเมินโน้ตบุ๊กเปิดไม่ติด</a></p>
 </section>
 </div>
+<p><a id="guide-line95" href="https://line.me/R/ti/p/@webuy" rel="noopener noreferrer" style="display:inline-block;padding:12px 18px;background:#086447;color:white;border-radius:10px;font-weight:700">แจ้งรุ่นเครื่องที่ไม่มีที่ชาร์จ ทาง LINE</a></p>
+<script is:inline>
+(() => {
+  const button = document.getElementById('guide-line95');
+  if (!button || button.dataset.ready || location.origin !== 'https://xn--42cn4aobed0eb6hubj4es0m5dhvd.com' ||
+      location.pathname !== '/guides/notebook-model-label/' || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  button.dataset.ready = '1';
+  const send = event => {
+    fetch('https://amphon-rc53-production.amphon-ai-ops-sandbox.workers.dev/v1/guide95/notebook', {
+      method: 'POST', credentials: 'omit', keepalive: true, redirect: 'error',
+      referrerPolicy: 'no-referrer', body: event + (matchMedia('(max-width: 767px)').matches ? ':small' : ':large')
+    }).catch(() => {});
+  };
+  let seen = false, clicked = false;
+  const view = () => {
+    if (!seen && document.visibilityState === 'visible') {
+      seen = true;
+      document.removeEventListener('visibilitychange', view);
+      send('view');
+    }
+  };
+  document.addEventListener('visibilitychange', view);
+  view();
+  button.addEventListener('click', e => {
+    if (e.isTrusted && !clicked) { clicked = true; view(); send('line'); }
+  });
+})();
+</script>
 </article></main>
 <footer><a href="/">← กลับหน้าแรก ร้านรับซื้อโน๊ตบุ๊ค.com</a></footer>
 </body>
