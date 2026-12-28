@@ -5,7 +5,7 @@
     "minIndexable": 80,
     "maxIndexable": 120,
     "hardCeiling": 120,
-    "projectedIndexable": 114
+    "projectedIndexable": 115
   },
   "controlledSurface": {
     "modelSeries": {
@@ -37,6 +37,7 @@
     }
   },
   "corePaths": [
+    "/guides/notebook-model-label/",
     "/",
     "/ประเมินราคา/",
     "/ขายโน๊ตบุ๊ค/",
